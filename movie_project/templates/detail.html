@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block body %}
+<div style="display:flex;
+gap:40px;padding: 40px; align-items: flex-start;">
+
+<img src="{{ movie.img.url }}" alt="" style="width:400px; height:600px; object-fit: cover; border-radius: 10px;">
+<div style="padding:0px; margin-top: 0;">
+<h3><b>{{movie.name}}</b></h3>
+<h5>Year:{{ movie.year }}</h5><br>
+{{movie.desc}} <br>
+
+
+<br><br>
+<a class="btn btn-primary"
+href="{% url 'movieapp:update' movie.id %}">
+update
+</a>
+
+<a class="btn btn-danger"
+href="{% url 'movieapp:delete' movie.id %}">
+delete
+</a>
+</div>
+</div>
+{% endblock %}
+
+
